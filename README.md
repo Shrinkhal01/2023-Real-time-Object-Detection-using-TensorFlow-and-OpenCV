@@ -69,7 +69,6 @@ The model is trained on the COCO dataset, which contains 80 common object classe
 -Dog etc.
 
 ### The full list of classes is in the coco.names file included in this project.
-
 # References
 - SSD MobileNet v3
 - COCO Dataset

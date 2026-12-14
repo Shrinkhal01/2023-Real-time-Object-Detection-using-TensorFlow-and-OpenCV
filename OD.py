@@ -4,7 +4,7 @@ import cv2
 thres = 0.50
 
 # Capture video from the webcam
-cap = cv2.VideoCapture(0, cv2.CAP_V4L2)  # Try using the V4L2 backend for Linux systems
+cap = cv2.VideoCapture(0)  # OpenCV picks the right camera backend on Linux, macOS and Windows
 if not cap.isOpened():
     print("Error: Could not open video device.")
     exit()

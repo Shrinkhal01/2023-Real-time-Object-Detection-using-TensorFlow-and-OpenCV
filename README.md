@@ -26,7 +26,7 @@ This project uses OpenCV's DNN module to detect objects in real-time using a pre
 
 Install the required packages:
 ```
-pip install opencv-python
+pip install "opencv-python<5"
 ```
 
 

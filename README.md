@@ -1,75 +1,46 @@
-# Object Detection using SSD MobileNet v3
-- This project demonstrates object detection using SSD MobileNet v3 with pre-trained models on the COCO dataset. The code captures video from your webcam, detects objects in real time, and labels them with bounding boxes and confidence scores.
+# Real-time Object Detection with OpenCV
 
-### Table of Contents
-- Overview
-- Requirements
-- Setup
-- Usage
-- COCO Classes
-- References
+Finds everyday objects in a live webcam picture and draws a box, a name and a confidence score around each one.
 
-### Overview
-This project uses OpenCV's DNN module to detect objects in real-time using a pre-trained model on the COCO dataset. The detection process is powered by the SSD MobileNet v3 architecture.
+It uses SSD MobileNet v3, a small detector that was already trained on the COCO dataset with TensorFlow. OpenCV loads and runs it, so TensorFlow itself is not needed. The model files are in this repository. I did not train the model.
 
-### Key Features:
+![A cat and a table scene with boxes, names and confidence scores from this model](https://shrinkhal.in/assets/evidence/od/still.webp)
 
-- Real-time object detection from a webcam feed.
-- Bounding boxes and confidence scores are displayed for detected objects.
-- Utilizes pre-trained models for quick and accurate detection.
+## Run it
 
-### Requirements
-- Python 3.x
-- OpenCV (cv2)
-- Pre-trained weights and config files for SSD MobileNet v3
-- COCO class names file
+You need Python 3 and a webcam.
 
-Install the required packages:
-```
-pip install "opencv-python<5"
-```
-
-
-### Setup
-Clone the repository or download the necessary files:
-```
-OD.py (Main Python script)
-```
-```
-coco.names (COCO class labels)
-```
-```
-frozen_inference_graph.pb (Pre-trained weights)
-```
-```
-ssd_mobilenet_v3_large_coco_2020_01_14.pbtxt (defines a node in the neural network configuration. Specifically, it describes a FusedBatchNormV3 operation applied)
-```
-Place all the files in the same folder.
-
-
-Make sure your webcam is connected and working.
-Tested on Python 3.7 and 3.12 
-It works great
-
-# Run the Python script:
-```
+```bash
+git clone https://github.com/Shrinkhal01/2023-Real-time-Object-Detection-using-TensorFlow-and-OpenCV.git
+cd 2023-Real-time-Object-Detection-using-TensorFlow-and-OpenCV
+pip install -r requirements.txt
 python OD.py
 ```
-- The script will open a window showing the webcam feed, and detected objects will be highlighted with bounding boxes along with their labels and confidence scores.
 
-- Press q to quit the window.
+A window opens with the webcam picture. Press **q** to close it. On a Mac, allow your terminal to use the camera when macOS asks.
 
-# COCO Classes
+The sample photos in the picture come from scikit-image.
 
-The model is trained on the COCO dataset, which contains 80 common object classes such as:
+OpenCV must be below version 5, because version 5 cannot load this model.
 
--Person
--Bicycle
--Car
--Dog etc.
+## How it works
 
-### The full list of classes is in the coco.names file included in this project.
-# References
-- SSD MobileNet v3
-- COCO Dataset
-- OpenCV DNN module
+1. OpenCV reads one frame from the webcam.
+2. The frame is resized to 320 x 320 and its values are scaled to the range -1 to 1.
+3. The model returns a class, a confidence score and a box for each object.
+4. Boxes with a score below 0.50 are dropped. Change `thres` in `OD.py` to keep more or fewer.
+5. The rest are drawn on the frame.
+
+## Files
+
+| File | What it is |
+|:--|:--|
+| `OD.py` | the program |
+| `frozen_inference_graph.pb` | the trained model |
+| `ssd_mobilenet_v3_large_coco_2020_01_14.pbtxt` | the model's layers, in the form OpenCV needs |
+| `coco.names` | the list of names; the model uses 80 of the 91 |
+
+## Limits
+
+- It knows only the 80 kinds of object in COCO, such as person, bicycle, car and dog.
+- Speed and accuracy were not measured here.
